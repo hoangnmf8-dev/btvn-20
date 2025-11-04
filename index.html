@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài tập về nhà buổi 20</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-okaidia.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/line-numbers/prism-line-numbers.css"
+    />
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="container-heading">Bài tập về nhà buổi 20</h1>
+      <section class="code-wrap">
+        <div class="code-wrap-heading">
+          <h2 class="title">Bài 1</h2>
+          <p class="desc">Tính tổng phần tử trong mảng</p>
+        </div>
+        <pre class="line-numbers">
+          <code class="language-javascript">//Bài 1
+          const arr1 = [[1, 2, 3], [4, 5], [6]];
+          let sum = arr1
+            .flat(Infinity) //áp dụng được cho trường hợp nhiều cấp lồng nhau
+            .reduce((acc, item) => (Number.isFinite(item) ? (acc += item) : acc), 0);
+          console.log("🚀 ~ sum:", sum);</code>
+        </pre>
+      </section>
+      <section class="code-wrap">
+        <div class="code-wrap-heading">
+          <h2 class="title">Bài 2</h2>
+          <p class="desc">Làm phẳng mảng</p>
+        </div>
+        <pre class="line-numbers">
+          <code class="language-javascript">//Bài 2
+          const arr2 = [
+            [1, 2],
+            [3, 4],
+            [5, 6],
+          ];
+
+          const flatArr = arr2.flat(Infinity); //áp dụng được cho trường hợp nhiều cấp lồng nhau
+          console.log("🚀 ~ flatArr:", flatArr);</code>
+      </pre>
+      </section>
+      <section class="code-wrap">
+        <div class="code-wrap-heading">
+          <h2 class="title">Bài 3</h2>
+          <p class="desc">Đếm số phần tử chẵn</p>
+        </div>
+        <pre class="line-numbers">
+          <code class="language-javascript">//Bài 3
+          const arr3 = [
+            [1, 2, 3],
+            [4, 5, 6],
+          ];
+
+          let evenCount = arr3
+            .flat(Infinity) //áp dụng được cho trường hợp nhiều cấp lồng nhau
+            .reduce((acc, item) => (item % 2 === 0 ? ++acc : acc), 0);
+          console.log("🚀 ~ evenCount:", evenCount);</code>
+        </pre>
+      </section>
+      <section class="code-wrap">
+        <div class="code-wrap-heading">
+          <h2 class="title">Bài 4</h2>
+          <p class="desc">Tìm phần tử lớn nhất
+          </p>
+        </div>
+        <pre
+          class="line-numbers"
+        >
+        <code class="language-javascript">//Bài 4
+        const arr4 = [[3, 9], [1, 5, 10], [8]];
+        let max = arr4
+          .flat(Infinity)
+          .reduce((acc, item) => (Number.isFinite(item) && item > acc ? item : acc), -Infinity); //ktra được với số âm
+        console.log("🚀 ~ max:", max);</code>
+      </pre>
+      </section>
+
+      <section class="code-wrap">
+        <div class="code-wrap-heading">
+          <h2 class="title">Bài 5</h2>
+          <p class="desc">Lấy ra tất cả các phần tử duy nhất trong mảng 
+          </p>
+        </div>
+        <pre
+          class="line-numbers"
+        >
+        <code class="language-javascript">//Bài 5
+        const arr = [
+          [1, 2, 3],
+          [2, 3, 4],
+          [4, 5],
+        ];
+
+        const uniqueArr = arr.flat(Infinity).reduce((acc, item) => { //áp dụng được cho trường hợp nhiều cấp lồng nhau
+          if (!acc.includes(item)) {
+            acc.push(item);
+          }
+          return acc;
+        }, []);
+        console.log("🚀 ~ uniqueArr:", uniqueArr);</code>
+      </pre>
+      </section>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+    <script src="./main.js"></script>
+  </body>
+</html>
